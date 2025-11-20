@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSU Parking Advocacy — Make Parking Work for Students</title>
+  <meta name="description" content="An advocacy site for more affordable, accessible, and student-centered parking at Colorado State University." />
+  <!-- Tailwind CDN for quick styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .hero-bg{ background: linear-gradient(180deg, rgba(14,165,233,0.06), rgba(99,102,241,0.03)); }
+    .card-shadow{ box-shadow: 0 6px 18px rgba(15,23,42,0.08); }
+  </style>
+</head>
+<body class="font-sans text-gray-800 bg-white">
+  <header class="sticky top-0 bg-white/80 backdrop-blur z-40 border-b">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="24" height="24" rx="4" fill="#4F46E5" />
+          <path d="M7 14h10M7 10h10" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="font-semibold text-lg">CSU Parking Advocacy</span>
+      </a>
+      <nav class="hidden md:flex gap-6 items-center text-sm">
+        <a href="#about" class="hover:underline">About</a>
+        <a href="#problem" class="hover:underline">Why It's a Problem</a>
+        <a href="#impact" class="hover:underline">How It Affects Students</a>
+        <a href="#solutions" class="hover:underline">Solutions</a>
+        <a href="#take-action" class="text-indigo-600 font-medium">Take Action</a>
+      </nav>
+      <div class="md:hidden">
+        <button id="menuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-6xl mx-auto px-6 py-12">
+    <section id="home" class="hero-bg rounded-2xl p-8 md:p-12 mb-10 card-shadow">
+      <div class="md:flex md:items-center md:gap-10">
+        <div class="md:flex-1">
+          <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">Make Parking Work for Students at Colorado State University</h1>
+          <p class="mt-4 text-gray-700 max-w-xl">Parking at CSU is costly, limited, and stressful for many students — especially commuters and students working while studying. This site explains the problem, shows who is affected, and proposes practical solutions administrators and students can act on together.</p>
+          <div class="mt-6 flex gap-3">
+            <a href="#take-action" class="inline-block bg-indigo-600 text-white px-5 py-2.5 rounded-md font-medium shadow">Sign the Petition</a>
+            <a href="#solutions" class="inline-block border border-indigo-600 text-indigo-600 px-5 py-2.5 rounded-md font-medium">See Solutions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="mb-10">
+      <div class="bg-white p-6 rounded-lg card-shadow">
+        <h2 class="text-2xl font-bold">About this project</h2>
+        <p class="mt-3 text-gray-700">This advocacy project highlights how parking policy at Colorado State University affects students' time, finances, and safety. The goal is to persuade campus decision-makers to adopt student-focused reforms and to motivate students to share their experiences and support practical changes.</p>
+        <div class="mt-4 grid md:grid-cols-3 gap-4">
+          <div class="p-4 border rounded">
+            <h4 class="font-semibold">Audience</h4>
+            <p class="text-sm text-gray-600 mt-1">CSU students (especially commuters), Transportation Services staff, and campus administrators.</p>
+          </div>
+          <div class="p-4 border rounded">
+            <h4 class="font-semibold">Exigence</h4>
+            <p class="text-sm text-gray-600 mt-1">Growing enrollment without expanded, affordable parking has created daily barriers for students.</p>
+          </div>
+          <div class="p-4 border rounded">
+            <h4 class="font-semibold">Call to action</h4>
+            <p class="text-sm text-gray-600 mt-1">Push for fair pricing, more student parking, better safety, and improved transit partnerships.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="problem" class="mb-10">
+      <div class="bg-white p-6 rounded-lg card-shadow">
+        <h2 class="text-2xl font-bold">Why parking at CSU is a problem</h2>
+        <p class="mt-3 text-gray-700">A mix of rising enrollment, limited lots, and high demand leaves many students circling for spots or paying high fees. This section synthesizes research and campus experiences to show how the system creates real obstacles to student success.</p>
+      </div>
+    </section>
+    <section id="impact" class="mb-10">
+      <div class="bg-white p-6 rounded-lg card-shadow">
+        <h2 class="text-2xl font-bold">How parking issues affect students</h2>
+        <p class="mt-3 text-gray-700">Students who rely on driving face more than inconvenience: financial strain, missed class time, and worries about personal safety.</p>
+        <canvas id="parkingChart" width="400" height="200"></canvas>
+      </div>
+    </section>
+    <section id="solutions" class="mb-10">
+      <div class="bg-white p-6 rounded-lg card-shadow">
+        <h2 class="text-2xl font-bold">Solutions & Recommendations</h2>
+        <p class="mt-3 text-gray-700">Here are practical, evidence-based steps CSU can take to make parking fairer and less stressful for students.</p>
+        <ul class="mt-4 space-y-3 text-gray-700">
+          <li><strong>Flexible permit pricing:</strong> Day-based or part-time permit options for students who don't come every day.</li>
+          <li><strong>Use underutilized lots:</strong> Convert staff lots to student parking during peak hours or allow shared use.</li>
+          <li><strong>Improve safety:</strong> Better lighting, emergency call stations, and increased campus patrols at outer lots.</li>
+          <li><strong>Transit partnerships:</strong> Coordinate with Fort Collins Transit to increase bus frequency during peak times and add express routes for commuters.</li>
+          <li><strong>Real-time information:</strong> A simple web app or display panels that show available spaces in major lots.</li>
+        </ul>
+      </div>
+    </section>
+    <section id="take-action" class="mb-10">
+      <div class="bg-white p-6 rounded-lg card-shadow">
+        <h2 class="text-2xl font-bold">Take Action</h2>
+        <p class="mt-3 text-gray-700">Students can make a difference. Use the options below to share your voice or join others asking campus leaders to change parking policy.</p>
+      </div>
+    </section>
+    <footer class="mt-12 text-center text-gray-600 text-sm">
+      <p>© <span id="year"></span> CSU Parking Advocacy — Created by a student for a class project. Not an official CSU page.</p>
+    </footer>
+  </main>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const ctx = document.getElementById('parkingChart').getContext('2d');
+    const parkingChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+        datasets: [{
+          label: 'Permit Cost ($)',
+          data: [250, 270, 290, 310, 330, 350],
+          backgroundColor: 'rgba(79, 70, 229, 0.7)',
+          borderColor: 'rgba(79, 70, 229, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: { y: { beginAtZero: true, title: { display: true, text: 'Cost ($)' } }, x: { title: { display: true, text: 'Year' } } }
+      }
+    });
+  </script>
+</body>
+</html>
